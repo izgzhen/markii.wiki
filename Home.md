@@ -1,5 +1,12 @@
 Welcome to the markii wiki!
 
+## Roadmap
+
+Current focus:
+
+- Consolidate and refactor to support a second client besides [ui-checker](https://github.com/izgzhen/ui-checker)
+
+## Codebase
 
 The current codebase is a mixture of Scala and Java. The Java part is mostly from [GATOR](http://web.cse.ohio-state.edu/presto/software/gator/), which provides [Soot](https://github.com/Sable/soot/) harness and some other
 supporting code. The main analysis is written in Scala, inside [this directory](https://github.com/izgzhen/ui-checker/tree/master/markii/src/main/scala/com/research/nomad/markii).
