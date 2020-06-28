@@ -4,7 +4,8 @@ Welcome to the markii wiki!
 
 Current focus:
 
-- Consolidate and refactor to support a second client besides [ui-checker](https://github.com/izgzhen/ui-checker)
+- Consolidate and refactor to support a second client besides [ui-checker](https://github.com/izgzhen/ui-checker).
+The general feature is a scalable extraction of a finite-state machine. Need more time to break it down into concrete features.
 
 ## Codebase
 
