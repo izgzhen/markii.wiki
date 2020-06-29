@@ -18,14 +18,28 @@ which is hooked into the GATOR provided harness.
 The inputs & outputs arguments are specified by client params (see `GUIAnalysis.readConfigs`), and all outputs are written to
 files.
 
-The current core analyses have two main parts:
+The information from analyses are processed later inside other methods of `GUIAnalysis` and emitted to
+Datalog `.facts` format.
 
-- [IFDS-based analysis](https://github.com/izgzhen/ui-checker/blob/master/markii/src/main/scala/com/research/nomad/markii/dataflow/AbstractValueProp.scala)
-- [VASCO-based analysis](https://github.com/izgzhen/ui-checker/blob/master/markii/src/main/scala/com/research/nomad/markii/dataflow/AbstractValuePropVasco.scala)
+## Control flow graph (CFG)
+
+The interprocedural-CFG (iCFG) is available to use inside the `def run`:
+See [this line](https://github.com/izgzhen/markii/blob/c017ee31ecc8165d297dbf15194f0d836011b2b0/src/main/scala/com/research/nomad/markii/GUIAnalysis.scala#L350) as an example.
+
+## Pointer-related
+
+- [`def isAlias`](https://github.com/izgzhen/markii/blob/c017ee31ecc8165d297dbf15194f0d836011b2b0/src/main/scala/com/research/nomad/markii/GUIAnalysis.scala#L191): Decide whether two points are aliases
+
+## GUI analysis
+
+- [analysis](https://github.com/izgzhen/ui-checker/blob/master/markii/src/main/scala/com/research/nomad/markii/dataflow/AbstractValuePropVasco.scala)
 
 Most GUI API semantics are encoded in the VASCO part. Essentially, it implements a data-flow analysis that
 propagate an abstract state [`AFTDomain`](https://github.com/izgzhen/ui-checker/blob/master/markii/src/main/scala/com/research/nomad/markii/dataflow/AFTDomain.scala), which models
 the most essential information about GUI.
 
-The information from analyses are processed later inside other methods of `GUIAnalysis` and emitted to
-Datalog `.facts` format.
+Based on VASCO.
+
+## Misc analyses
+
+- IC3-based intent analysis: run separately and MarkII will use its output. MarkII also has a fallback implementation.
