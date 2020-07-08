@@ -1,5 +1,11 @@
 Welcome to the markii wiki!
 
+## Overview of MarkII analysis
+
+- Event-driven inter-procedural control flow analysis
+- GUI-fact data-flow analysis & summarization
+- Other pre-analysis: pointer analysis, intent analysis (depending on another standalone tool called IC3) etc.
+
 ## Roadmap
 
 Current focus:
