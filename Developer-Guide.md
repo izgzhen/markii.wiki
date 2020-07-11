@@ -11,7 +11,7 @@ The first step is to create an IntelliJ run configuration (e.g. like [this](http
 # Ctrl-C to stop the command as soon as the above debugging info appears
 ```
 
-NOTE: You need to stop early to preserve the unpacked APK in the step before the one we care about.
+NOTE: You need to stop early to preserve the temporary unpacked APK in the step before the one we care about.
 
 Using the printed our command, we take its part after `java -Xmx12G -cp  .../markii-assembly-0.1.jar presto.android.Main`, which are
 the actual program argument. We can just copy that part to the IntelliJ, with a suffix ` -clientParam debugMode:true`. This turns on debugging mode.
@@ -19,5 +19,5 @@ the actual program argument. We can just copy that part to the IntelliJ, with a 
 
 With debugging mode on, the program will dump the following extra things:
 
-- inter-procedural control flow graph: /tmp/icfg.txt
+- call graph: `/tmp/call-graph.txt`
 - captured abstract state in data-flow propagation: `/tmp/abstractions.txt`. See `com.research.nomad.markii.dataflow.AbstractValuePropVASCO#logState` for more details.
