@@ -1,1 +1,17 @@
 - Recommended IDE: IntelliJ IDEA
+
+
+## Debugging
+
+The first step is to create an IntelliJ run configuration (e.g. like [this](https://www.dropbox.com/s/x8zctgl51tbwxzh/intellij-markii-run-config.png?dl=0)). To set the "Program arguments", you can run the markii first:
+```
+./build-run-markii.sh tests/validrec/app-debug.apk tests/validrec.facts
+......
+...... java -Xmx12G -cp /Users/zhen/projects/android-ui-research/android-ui-checker/markii/target/scala-2.13/markii-assembly-0.1.jar presto.android.Main -configDir ... ... -clientParam output:... -enableStringPropertyAnalysis
+# Ctrl-C to stop the command as soon as the above debugging info appears
+```
+
+NOTE: You need to stop early to preserve the unpacked APK in the step before the one we care about.
+
+Using the printed our command, we take its part after `java -Xmx12G -cp  .../markii-assembly-0.1.jar presto.android.Main`, which are
+the actual program argument. We can just copy that part to the IntelliJ, with a suffix ` -clientParam debugMode:true`
