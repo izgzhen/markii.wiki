@@ -21,3 +21,15 @@ With debugging mode on, the program will dump the following extra things:
 
 - call graph: `/tmp/call-graph.txt`
 - captured abstract state in data-flow propagation: `/tmp/abstractions.txt`. See `com.research.nomad.markii.dataflow.AbstractValuePropVASCO#logState` for more details.
+- logged state of analyzer: `/tmp/markii-custom-debug` and `/tmp/markii-debug` (useful if the analysis is slow/stuck)
+    + Use `python tools/debug-markii.py custom` to pretty-print `/tmp/markii-custom-debug`
+    + Use `python tools/debug-markii.py` to pretty-print `/tmp/markii-debug`
+
+
+## Tests
+
+- Unit tests
+  + Run: `sbt test`
+  + Implementation: `src/test/scala/com/research/nomad/markii`
+- Regression tests
+  + Run: `make test-all`
