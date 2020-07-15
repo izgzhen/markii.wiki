@@ -21,11 +21,4 @@ The general feature is a scalable extraction of a finite-state machine. Need mor
 ## Important resources
 
 - [Codebase](https://github.com/izgzhen/markii/wiki/Codebase)
-
-## Tests
-
-- Unit tests
-  + Run: `sbt test`
-  + Implementation: `src/test/scala/com/research/nomad/markii`
-- Regression tests
-  + Run: `make test-all`
+- [Developer Guide](https://github.com/izgzhen/markii/wiki/Developer-Guide)
