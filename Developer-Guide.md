@@ -33,3 +33,8 @@ With debugging mode on, the program will dump the following extra things:
   + Implementation: `src/test/scala/com/research/nomad/markii`
 - Regression tests
   + Run: `make test-all`
+
+## Libraries & Papers
+
+- VASCO https://github.com/rohanpadhye/vasco
+  + Paper https://dl.acm.org/doi/10.1145/2487568.2487569
