@@ -37,4 +37,4 @@ With debugging mode on, the program will dump the following extra things:
 ## Libraries & Papers
 
 - VASCO https://github.com/rohanpadhye/vasco
-  + Paper https://dl.acm.org/doi/10.1145/2487568.2487569
+  + Paper https://dl.acm.org/doi/10.1145/2487568.2487569, or https://arxiv.org/abs/1304.6274
