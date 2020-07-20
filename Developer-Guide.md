@@ -18,7 +18,7 @@ NOTE: You need to stop early to preserve the temporary unpacked APK in the step 
 Using the printed our command, we take its part after `java -Xmx12G -cp  .../markii-assembly-0.1.jar presto.android.Main`, which are
 the actual program argument. We can just copy that part to the IntelliJ, with a suffix ` -clientParam debugMode:true`. This turns on debugging mode.
 
-## Dumped debugging info
+### Dumped debugging info
 
 With `-clientParam debugMode:true`, the program will dump the following extra things:
 
