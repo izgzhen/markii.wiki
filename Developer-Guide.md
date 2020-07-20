@@ -3,6 +3,8 @@
 
 ## Debugging
 
+### Debug in IntelliJ
+
 The first step is to create an IntelliJ run configuration (e.g. like [this](https://www.dropbox.com/s/x8zctgl51tbwxzh/intellij-markii-run-config.png?dl=0)). To set the "Program arguments", you can run the markii first:
 ```
 ./build-run-markii.sh tests/validrec/app-debug.apk tests/validrec.facts
@@ -16,8 +18,9 @@ NOTE: You need to stop early to preserve the temporary unpacked APK in the step 
 Using the printed our command, we take its part after `java -Xmx12G -cp  .../markii-assembly-0.1.jar presto.android.Main`, which are
 the actual program argument. We can just copy that part to the IntelliJ, with a suffix ` -clientParam debugMode:true`. This turns on debugging mode.
 
+## Dumped debugging info
 
-With debugging mode on, the program will dump the following extra things:
+With `-clientParam debugMode:true`, the program will dump the following extra things:
 
 - call graph: `/tmp/call-graph.txt`
 - captured abstract state in data-flow propagation: `/tmp/abstractions.txt`. See `com.research.nomad.markii.dataflow.AbstractValuePropVASCO#logState` for more details.
