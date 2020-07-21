@@ -1,5 +1,12 @@
 - Recommended IDE: IntelliJ IDEA
 
+## Basic Setup in IntelliJ IDEA
+
+Most of the time it should work out of the box...it is supposed to be intelli-gent, right? But if not, e.g. syntax highlighting is problematic, check the following possibilities:
+
+- Have you installed the latest Scala plugin?
+- Are both scala and java part of the project's source folders? (e.g. you should see something like [this](https://www.dropbox.com/s/4ynh0i4r361oqpb/markii-project-structure-source-folder.png?dl=0) in Project Structure)
+
 
 ## Debugging
 
