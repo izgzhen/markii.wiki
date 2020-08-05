@@ -5,6 +5,7 @@ Welcome to the markii wiki!
 - Event-driven inter-procedural control flow analysis
 - GUI-fact data-flow analysis & summarization
 - Other pre-analysis: pointer analysis, intent analysis (depending on another standalone tool called IC3) etc.
+- Customizable state transition analysis (https://github.com/izgzhen/markii/wiki/Configure-State-Transition-Analysis)
 
 For example, MarkII knows (1) Given an activity, what events might be handled within it and by what handlers;
 (2) What views are constructed and added to the activity's GUI dynamically when it is created?
