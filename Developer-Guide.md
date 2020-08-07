@@ -43,6 +43,7 @@ With `-clientParam debugMode:true`, the program will dump the following extra th
   + Implementation: `src/test/scala/com/research/nomad/markii`
 - Regression tests
   + Run: `make test-all`
+  + Update regression tests' stored outputs: `make record-all`
 
 ## Libraries & Papers
 
