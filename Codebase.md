@@ -32,3 +32,29 @@ Based on VASCO.
 ## Misc analyses
 
 - IC3-based intent analysis: run separately and MarkII will use its output. MarkII also has a fallback implementation.
+
+## FAQ
+
+**What does entrypoint mean?**
+
+Entrypoint is the statement from which the data-flow propagation begins. See https://en.wikipedia.org/wiki/Entry_point.
+
+**How do i turn on the debug mode?**
+
+See https://github.com/izgzhen/markii/wiki/Developer-Guide#dumped-debugging-info
+
+**Should VASCO analyze the methods inside an inner class?**
+
+Yes, and static anlayzer treats inner or normal class all the same.
+
+**Difference between entrypoints and endpoints?**
+
+Endpoints are the statements at which a method exits. For example,
+
+```python
+def f(a):
+  if a > 1:
+     return True    # exit point 1
+  else:
+     return False   # exit point 2
+```
