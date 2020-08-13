@@ -58,3 +58,18 @@ def f(a):
   else:
      return False   # exit point 2
 ```
+
+**How is iCFG generated?**
+
+For IFDS/Heros, it is like here: https://github.com/izgzhen/markii/blob/d0d3f7c1562df62f8f882391e92bd9627c0c14f4/src/main/scala/com/research/nomad/markii/GUIAnalysis.scala#L302.
+
+For VASCO, it is using a more dynamic approach: https://github.com/izgzhen/markii/blob/26da0655ae612cfce56a1aee72e09ad5be8ca7aa/src/main/scala/com/research/nomad/markii/dataflow/AFTProgramRepresentation.scala#L23 (`resolveTargets` tells you which methods might be called at a call-site)
+
+Underlying both of them is the same call-graph analysis result from e.g. Spark algorithm.
+
+**Why is some method not analyzed by data-flow analysis?**
+
+The data-flow analysis (e.g. VASCO) propagates information in an inter-procedural control flow graph (iCFG),
+starting from entrypoints. There might be two reasons for a method not processed by the analysis:
+
+1. It is not in iCFG at all. See "**How is iCFG generated?**" above for some hints about that. You should first confirm whether the method is in call graph after pre-analysis by setting debugging breakpoint at e.g. `https://github.com/izgzhen/markii/blob/d0d3f7c1562df62f8f882391e92bd9627c0c14f4/src/main/scala/com/research/nomad/markii/GUIAnalysis.scala#L50` and check `Scene.v().getCallGraph()`. 
