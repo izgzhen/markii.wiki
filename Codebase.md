@@ -61,6 +61,8 @@ def f(a):
 
 **How is iCFG generated?**
 
+First, iCFG is the combination of call-graph and control-flow graph.
+
 For IFDS/Heros, it is like here: https://github.com/izgzhen/markii/blob/d0d3f7c1562df62f8f882391e92bd9627c0c14f4/src/main/scala/com/research/nomad/markii/GUIAnalysis.scala#L302.
 
 For VASCO, it is using a more dynamic approach: https://github.com/izgzhen/markii/blob/26da0655ae612cfce56a1aee72e09ad5be8ca7aa/src/main/scala/com/research/nomad/markii/dataflow/AFTProgramRepresentation.scala#L23 (`resolveTargets` tells you which methods might be called at a call-site)
@@ -72,4 +74,9 @@ Underlying both of them is the same call-graph analysis result from e.g. Spark a
 The data-flow analysis (e.g. VASCO) propagates information in an inter-procedural control flow graph (iCFG),
 starting from entrypoints. There might be two reasons for a method not processed by the analysis:
 
-1. It is not in iCFG at all. See "**How is iCFG generated?**" above for some hints about that. You should first confirm whether the method is in call graph after pre-analysis by setting debugging breakpoint at e.g. `https://github.com/izgzhen/markii/blob/d0d3f7c1562df62f8f882391e92bd9627c0c14f4/src/main/scala/com/research/nomad/markii/GUIAnalysis.scala#L50` and check `Scene.v().getCallGraph()`. 
+1. The method is not in call graph at all. You should first confirm whether the method is in call graph after pre-analysis by either:
+  * Setting debugging breakpoint at e.g. `https://github.com/izgzhen/markii/blob/d0d3f7c1562df62f8f882391e92bd9627c0c14f4/src/main/scala/com/research/nomad/markii/GUIAnalysis.scala#L50` and check `Scene.v().getCallGraph()`. 
+  * Or find it in the dumped call-graph (https://github.com/izgzhen/markii/wiki/Developer-Guide#dumped-debugging-info)
+2. The method is not reachable from entrypoints. Check this by ...WIP
+
+TODO: provide some simple utilitie method inside `GUIAnalysis`/`CallGraphManager` for debugging this.
