@@ -77,6 +77,4 @@ starting from entrypoints. There might be two reasons for a method not processed
 1. The method is not in call graph at all. You should first confirm whether the method is in call graph after pre-analysis by either:
   * Setting debugging breakpoint at e.g. `https://github.com/izgzhen/markii/blob/d0d3f7c1562df62f8f882391e92bd9627c0c14f4/src/main/scala/com/research/nomad/markii/GUIAnalysis.scala#L50` and check `Scene.v().getCallGraph()`. 
   * Or find it in the dumped call-graph (https://github.com/izgzhen/markii/wiki/Developer-Guide#dumped-debugging-info)
-2. The method is not reachable from entrypoints. Check this by ...WIP
-
-TODO: provide some simple utilitie method inside `GUIAnalysis`/`CallGraphManager` for debugging this.
+2. The method is not reachable from entrypoints. The reasons are pretty complicated...please submit an issue on the details of your problem.
