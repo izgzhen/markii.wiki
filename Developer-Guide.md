@@ -8,6 +8,11 @@ Most of the time it should work out of the box...it is supposed to be intelli-ge
     * You need to install Scala plugin BEFORE import/open this project. You should expect to [see SBT panel](https://www.dropbox.com/s/i72yom7ef31w8oz/sbt-panel.png?dl=0).
 - Are both scala and java part of the project's source folders? (e.g. you should see something like [this](https://www.dropbox.com/s/4ynh0i4r361oqpb/markii-project-structure-source-folder.png?dl=0) in Project Structure)
 
+Other troubles:
+
+* Build ERROR: `Error:java: invalid source release: 11`:  Run `clean` inside "sbt shell". Normally you will get this error after fixing the project SDK from 11 to 8...
+
+
 ## Debugging
 
 ### Debug in IntelliJ
