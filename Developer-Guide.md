@@ -53,8 +53,7 @@ With `-clientParam debugMode:true`, the program will dump the following extra th
 ## Debugging performance issue
 
 - Run with "CPU Profiling" in IDEA
-
-
+- Investigate: Are all analysis necessary?
 
 
 ## Libraries & Papers
