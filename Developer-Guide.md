@@ -50,6 +50,13 @@ With `-clientParam debugMode:true`, the program will dump the following extra th
   + Run: `make test-all`
   + Update regression tests' stored outputs: `make record-all`
 
+## Debugging performance issue
+
+- Run with "CPU Profiling" in IDEA
+
+
+
+
 ## Libraries & Papers
 
 - VASCO https://github.com/rohanpadhye/vasco
